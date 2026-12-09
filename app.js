@@ -319,7 +319,7 @@ const hov = id => { if(canOpen(id)) return ''; const s=PRODUCTS[id].imgs?PRODUCT
 function card(id){
   const p=PRODUCTS[id];
   return `<div class="card"><a class="stage-link" href="${purl(id)}"><div class="stage">${p.tag?`<span class="tag">${p.tag}</span>`:''}${canOpen(id)?book(id):cover(id)}${hov(id)}</div>
-    <h3>${titleOf(id)}</h3></a><div class="meta">${p.brand?`by ${p.brand} · `:''}${p.fmt}${p.paper?' · '+p.paper:''}</div>
+    <h3>${titleOf(id)}</h3></a><div class="meta">by ${p.brand||'Paper Land'} · ${p.fmt}${p.paper?' · '+p.paper:''}</div>
     <div class="row"><span class="price">${money(p.price)} AUD</span><button class="add" data-add="${id}">Add to Cart</button></div></div>`;
 }
 
@@ -347,6 +347,7 @@ function chrome(){
     </ul>
     <div style="display:flex;gap:22px;align-items:center">
       <button class="burger" id="burger">Menu</button>
+      <button class="search-btn" id="searchOpen" aria-label="Search products" onclick="window.openSearch&&openSearch()">Search</button>
       <button class="cart-btn" id="cartOpen">Cart <span id="cartCount">0</span></button>
     </div></div></header>`;
 
@@ -443,7 +444,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('.card a.stage-link, .itm a.art, .b-fan a');
   if(c){const m=(c.getAttribute('href')||'').match(/product-([a-z0-9-]+)\.html/);if(m&&PRODUCTS[m[1]])track('select_item',{item_list_id:document.body.dataset.page||'game',items:[gaItem(m[1])]})}
   const a=e.target.closest('[data-add]');
-  if(a){addToCart(a.dataset.add);a.textContent='Added ✓';a.classList.add('done');setTimeout(()=>{a.textContent='Add to Cart';a.classList.remove('done')},1400)}
+  if(a){addToCart(a.dataset.add);a.textContent='Added ✓';a.classList.add('done');setTimeout(()=>{a.textContent='Add to Cart';a.classList.remove('done')},1400);if(window.openCart)openCart()}
   const q=e.target.closest('[data-q]');
   if(q){const id=q.dataset.id;if(+q.dataset.q<0)track('remove_from_cart',{currency:'AUD',value:PRODUCTS[id].price,items:[gaItem(id,1)]});cart[id]+= +q.dataset.q;if(cart[id]<=0)delete cart[id];saveCart();drawCart()}
 });
@@ -529,18 +530,14 @@ function pageProduct(){
       <div class="info">
         <div class="eyebrow">${col?`<a href="collections.html#${p.col}">${col.name}</a>`:'<a href="shop.html#sets">Gift Sets</a>'}</div>
         <h1>${titleOf(id)}</h1><div class="price">${money(p.price)} AUD</div>
+        <ul class="keyspecs" aria-label="Key specifications"><li><b>Format</b>${p.fmt}</li>${p.brand?(p.paper?`<li><b>Paper</b>${p.paper}</li>`:''):`<li><b>Pages</b>${p.set?'three notebooks, as listed':p.spiral?'80 pages, 100gsm':'160 numbered pages, 120gsm ivory paper'}</li>`}<li><b>Ruling</b>${p.set?'mixed':p.ruling}</li>${p.spiral||p.set||p.brand?'':'<li><b>Binding</b>Lay-flat, elastic closure, ribbon marker, back pocket</li>'}${p.brand?`<li><b>Brand</b>${p.brand} (Vietnam)</li>`:''}</ul>
         ${p.def?`<div class="defn"><small>${p.name} · ${p.ph} · noun</small>${p.def}</div>`:''}
         ${p.brand?`<div class="brandline">Made by <b>${p.brand}</b> in Vietnam · stocked by Paper Land</div>`:''}
         <p class="desc">${p.desc}</p>
         <div class="buy"><div class="stepper"><button id="minus" aria-label="Decrease">−</button><span id="qty">1</span><button id="plus" aria-label="Increase">+</button></div>
           <button class="btn solid" id="buy">Add to Cart</button></div>
         <div class="note-ship">Free shipping Australia-wide on orders over $${FREE_SHIP}. Dispatched from Adelaide in 1–2 business days.</div>
-        ${PRODUCT_MORE[id]?`<details open class="about"><summary>About this ${p.set?'set':'notebook'}</summary><div class="body">${productMoreHTML(id)}</div></details>`:''}
-        <details><summary>Details</summary><div class="body"><ul>
-          <li>Format: ${p.fmt}</li>
-          ${p.brand?(p.paper?`<li>Paper: ${p.paper}</li>`:''):`<li>Pages: ${p.set?'three notebooks, as listed':p.spiral?'80 pages, 100gsm':'160 numbered pages, 120gsm ivory paper'}</li>`}
-          <li>Ruling: ${p.set?'mixed':p.ruling}</li>${p.spiral||p.set||p.brand?'':'<li>Lay-flat binding, elastic closure, ribbon marker and back pocket</li>'}
-          ${p.brand?`<li>Brand: ${p.brand} (Vietnam)</li>`:''}</ul></div></details>
+        ${PRODUCT_MORE[id]?`<details class="about"><summary>About this ${p.set?'set':'notebook'}</summary><div class="body">${productMoreHTML(id)}</div></details>`:''}
         <details><summary>Shipping &amp; Returns</summary><div class="body">Standard shipping $9.95 Australia-wide, free over $${FREE_SHIP}. Unused items can be returned within 30 days. <a href="help.html#shipping" style="border-bottom:1px solid">Full policy</a>.</div></details>
         <details><summary>Paper &amp; Pens</summary><div class="body">Tested with gel, ballpoint, pencil and fine fountain pens. Very wet markers may show through — try them on the last page first.</div></details>
       </div>`;

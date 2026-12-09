@@ -81,6 +81,7 @@ let lastTerm='';const logSearch=()=>{const t=sIn.value.trim().toLowerCase();if(t
 sRes.addEventListener('click',e=>{if(e.target.closest('a')){logSearch();closeAll()}});
 sIn.addEventListener('change',logSearch);
 function openSearch(){renderSearch();search.classList.add('on');setTimeout(()=>sIn.focus(),250)}
+window.openSearch=openSearch;document.documentElement.classList.add('has-search');
 
 /* ---------- cards: quick add + coming soon ---------- */
 function decorateCards(){

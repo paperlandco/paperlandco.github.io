@@ -110,8 +110,9 @@ section{scroll-margin-top:90px}
 .card .meta{font-size:13px;color:var(--ink-soft);margin:3px 0 10px}
 .card .row{display:flex;justify-content:space-between;align-items:center}
 .card .price{font-size:15px;font-weight:400}
-.add{background:none;border:0;border-bottom:1px solid var(--ink);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding-bottom:2px}
-.add.done{color:#6E7D5F;border-color:#6E7D5F}
+.add{background:var(--ink);color:var(--paper);border:0;border-radius:999px;font-size:13px;letter-spacing:.02em;text-transform:none;min-height:40px;padding:0 16px;cursor:pointer}
+.add:hover{opacity:.85}
+.add.done{background:#6E7D5F;color:#fff}
 
 /* craft */
 .craft{background:var(--char);color:#EDE6DC;margin-top:80px}
@@ -390,7 +391,7 @@ body{font-weight:400;font-size:15px;letter-spacing:-.005em}
 .btn{border-radius:999px;letter-spacing:.06em;font-weight:600;font-size:12px}
 .filters a,.filters button{border-radius:999px;letter-spacing:.04em;text-transform:none;font-size:13px;font-weight:500;padding:8px 18px}
 .tag{border-radius:999px;letter-spacing:.08em;font-weight:600}
-.link,.add{letter-spacing:.06em;font-weight:600}
+.link{letter-spacing:.06em;font-weight:600}.add{font-weight:600}
 .toolbar select,.cform input,.cform select,.cform textarea{border-radius:10px}
 .stepper{border-radius:999px;overflow:hidden}
 .cform{border-radius:18px}
@@ -623,3 +624,11 @@ body{font-weight:400;font-size:15px;letter-spacing:-.005em}
 .about .body p,.pdp .about p{margin:0 0 12px}
 .about .body p:last-child{margin-bottom:0}
 .pdp .about h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:24px 0 10px}
+
+/* usability round 1: specs under price, desktop search */
+.info ul.keyspecs{display:block;background:none;color:inherit;list-style:none;margin:16px 0 4px;padding:0;border-top:1px solid var(--line);font-size:14px}
+.info ul.keyspecs li{background:none;color:inherit;display:grid;grid-template-columns:90px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.info ul.keyspecs b{font-weight:600}
+.search-btn{display:none;background:none;border:0;font-size:13px;font-weight:500;cursor:pointer;color:inherit}
+.has-search .search-btn{display:inline-block}
+@media (max-width:760px){.has-search .search-btn{display:none}}
