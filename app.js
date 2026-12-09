@@ -653,6 +653,11 @@ function welcome(){
   setTimeout(()=>{track('welcome_popup_view');w.classList.add('show');w.querySelector('input').focus({preventScroll:true})},WELCOME_DELAY);
 }
 
+/* ---------- Ask Paper Land: chat assistant (assistant.js), not on the game landing page ---------- */
+function loadAssistant(){if(document.body.dataset.bare||document.body.dataset.page==='play'||document.getElementById('askpl'))return;
+  const me=document.querySelector('script[src*="app.js"]'),v=me?(me.getAttribute('src').split('?')[1]||''):'';
+  const s=document.createElement('script');s.src='assistant.js'+(v?'?'+v:'');s.defer=true;document.body.appendChild(s);}
+
 /* ---------- boot ---------- */
-chrome(); drawCart(); welcome();
+chrome(); drawCart(); welcome(); loadAssistant();
 ({home:pageHome,shop:pageShop,product:pageProduct,collections:pageCollections,about:pageAbout,journal:pageJournal,article:pageArticle,help:pageHelp,contact:pageHelp}[document.body.dataset.page]||(()=>{}))();

@@ -64,3 +64,10 @@ stock and the cart come live from Shopify; the game is the home page (`/`).
 | `/products/<handle>` | Product page |
 | `/collections` | Collections overview |
 | `/pages/about`, `/pages/journal`, `/pages/article#<post>`, `/pages/help` | Content pages |
+
+## Ask Paper Land (chat assistant)
+`assistant.js` adds a chat button to every page except the game landing page (app.js loads it with the same `?v=` as app.js). It answers questions about notebooks, paper and pens, shipping, returns and gifts from `PRODUCTS` in app.js and the Help page facts, shows product cards, offers the Paper Club, and sends orders, refunds and wholesale to the contact form. The conversation is kept for the browser tab only (sessionStorage); nothing is sent to a server.
+
+GA4 events: `assistant_open` (page), `assistant_message` (topic, intent, mode), `assistant_handoff` (topic), `select_item` (item_list_name "Ask Paper Land") and `generate_lead` (lead_source "assistant").
+
+It runs on rules by default. For AI answers, deploy a small server (for example a Cloudflare Worker) that keeps the API key as a secret and returns `{reply, products, intent, topic}`, then set `AI_ENDPOINT` in assistant.js. Never put an API key in this repository.
