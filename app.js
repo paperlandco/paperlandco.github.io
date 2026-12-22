@@ -30,6 +30,7 @@ if (drop) {
   let mouse = false;
   drop.addEventListener('pointerenter', e => { mouse = e.pointerType === 'mouse'; if (mouse) set(true); });
   drop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { mouse = false; set(false); } });
+  btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(true); });
   btn.addEventListener('click', e => set(mouse && e.detail ? true : !drop.classList.contains('open')));
   drop.querySelector('ul').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
   drop.addEventListener('focusout', e => { if (e.relatedTarget && !drop.contains(e.relatedTarget)) set(false); });
@@ -46,4 +47,41 @@ if (news) {
     e.preventDefault();
     news.querySelector('[role=status]').textContent = 'Sign-up isn’t open yet, so your email was not saved. Follow us on Instagram for now.';
   });
+}
+
+/* All Products page: the tabs and the filter panel share the same tick boxes */
+const goods = document.querySelector('.goods');
+if (goods) {
+  const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+  const form = $('#filters'), items = [...goods.children], boxes = all('#filters input'), tabs = all('.tabs button');
+  const count = n => `${n} product${n === 1 ? '' : 's'}`;
+  function show() {
+    const on = boxes.filter(b => b.checked), pick = k => on.filter(b => b.name === k).map(b => b.value);
+    const colour = pick('colour'), trim = pick('trim');
+    let n = 0;
+    items.forEach(i => {
+      i.hidden = (colour.length && !colour.includes(i.dataset.colour)) || (trim.length && !trim.includes(i.dataset.trim));
+      if (!i.hidden) n++;
+    });
+    $('.showing b').textContent = count(n);
+    $('.none').hidden = n > 0;
+    tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.show ? on.length === 1 && on[0].value === t.dataset.show : !on.length));
+  }
+  const only = v => { boxes.forEach(b => { b.checked = b.value === v; }); show(); };
+  const fromLink = () => only(location.hash.slice(1));
+  const setTab = v => { only(v); history.replaceState(null, '', v ? '#' + v : location.pathname); };
+  tabs.forEach(t => t.addEventListener('click', () => setTab(t.dataset.show)));
+  form.addEventListener('change', () => { history.replaceState(null, '', location.pathname); show(); });
+  form.addEventListener('reset', e => { e.preventDefault(); setTab(''); });
+  $('.none button').addEventListener('click', () => setTab(''));
+  $('.filter').addEventListener('click', e => { form.hidden = !form.hidden; e.currentTarget.setAttribute('aria-expanded', !form.hidden); });
+  $('#sort').addEventListener('change', e => {
+    const v = e.target.value, name = i => i.querySelector('.name').textContent;
+    const list = v ? [...items].sort((a, b) => name(a).localeCompare(name(b)) * (v === 'az' ? 1 : -1)) : items;
+    goods.append(...list);
+  });
+  addEventListener('hashchange', fromLink);
+  // the All Products menu link has no #colour, so on this page it needs its own reset
+  document.addEventListener('click', e => { const a = e.target.closest('a[href="/shop.html"]'); if (a) { e.preventDefault(); setTab(''); scrollTo(0, 0); } });
+  fromLink();
 }

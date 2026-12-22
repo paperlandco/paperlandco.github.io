@@ -5,14 +5,15 @@ One-page website for the brocade bag by [@dedi.accessories](https://www.instagra
 | File | What it is |
 |---|---|
 | `index.html` | The whole shop page |
+| `shop.html` | All Products page, with tabs, filter and sort |
 | `app.js` | Product cards, newsletter, Shopify settings |
 | `style.css` | All styling |
 | `information.html` | About, contact, orders, shipping, returns and other policies |
 | `privacy.html`, `404.html` | Privacy page, page-not-found |
-| `home.html`, `shop.html`, `about.html`, … | Forward old links to the new page |
+| `home.html`, `help.html`, `about.html`, … | Forward old links to the new page |
 | `img/` | Product photos |
 
-The product pictures are 3D-style images made from photos of the real bags. To replace one, save a new portrait image (4:5) in `img/` as `black.jpg`, `blue.jpg`, `pink.jpg` or `pearl.jpg`.
+The product pictures are 3D-style images made from photos of the real bags. To replace one, save a new portrait image (4:5) in `img/` as `black.jpg`, `blue.jpg`, `pink.jpg` or `pearl.jpg` (homepage), and on white as `black-white.jpg` and so on (All Products page).
 
 ## Orders
 
