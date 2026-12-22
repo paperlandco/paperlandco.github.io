@@ -14,7 +14,7 @@ One-page website for the brocade bag by [@dedi.accessories](https://www.instagra
 | `home.html`, `help.html`, `about.html`, … | Forward old links to the new page |
 | `img/` | Product photos |
 
-The product pictures are 3D-style images made from photos of the real bags. To replace one, save a new portrait image (4:5) in `img/` as `black.jpg`, `blue.jpg`, `pink.jpg` or `pearl.jpg` (homepage), and on white as `black-white.jpg` and so on (All Products page).
+The product pictures are 3D-style images made from photos of the real bags. To replace one, save a new portrait image (4:5) in `img/` as `black.jpg`, `blue.jpg`, `pink.jpg` or `pearl.jpg` (homepage), and on white as `black-white.jpg` and so on (All Products page). `black-model.jpg` and so on are the model photos shown when the mouse is on a bag.
 
 ## Orders
 

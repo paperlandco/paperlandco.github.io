@@ -48,3 +48,10 @@ h1{font-weight:500;font-size:32px;line-height:1.15;letter-spacing:-.02em}
 .go-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;margin-top:14px;font-size:12px;color:#666}.copied:not(:empty){font-size:13px;margin-top:10px}
 .folds{border-bottom:1px solid #ddd;margin-top:20px}.folds details{border-top:1px solid #ddd}.folds summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;padding:14px 4px 14px 0;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}.folds summary::-webkit-details-marker{display:none}.folds svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}.folds [open] svg{transform:rotate(180deg)}.folds details div{padding:0 0 18px;font-size:14px}.folds p+p{margin-top:8px}
 @media(max-width:820px){.top .to-home{display:none}.bag{padding:14px 16px 56px}.split{grid-template-columns:minmax(0,1fr);gap:0}.big img{height:auto;min-height:0;max-height:70svh}.info{padding-top:8px}.pair select{font-size:16px}}
+/* Instagram logo in the menu */
+.top .ig{display:flex;padding:10px;margin-right:-10px}.top .ig svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+/* the model photo replaces the bag while the mouse (or keyboard focus) is on it */
+.shot .worn,.goods .shot .worn{object-fit:cover;opacity:0}
+@media(hover:hover){.card:hover .worn{opacity:1}.big{position:relative}.big .worn{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:#fff}.big:hover .worn{opacity:1}}
+.card:focus-visible .worn{opacity:1}.goods .card:hover .tag,.tag{z-index:1}
+@media(hover:none){.big .worn{height:auto;max-height:none;margin:12px 0 18px}}
