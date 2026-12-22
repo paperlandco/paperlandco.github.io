@@ -5,8 +5,9 @@ One-page website for the brocade bag by [@dedi.accessories](https://www.instagra
 | File | What it is |
 |---|---|
 | `index.html` | The whole shop page |
-| `app.js` | Product cards, order message |
+| `app.js` | Product cards, newsletter, Shopify settings |
 | `style.css` | All styling |
+| `information.html` | About, contact, orders, shipping, returns and other policies |
 | `privacy.html`, `404.html` | Privacy page, page-not-found |
 | `home.html`, `shop.html`, `about.html`, … | Forward old links to the new page |
 | `img/` | Product photos |
@@ -15,8 +16,12 @@ The product pictures are 3D-style images made from photos of the real bags. To r
 
 ## Orders
 
-The bag is in Shopify as "Brocade Bag" (`brocade-bag`), in Black, Blue, Pink and Pearl. Checkout is off while `SHOPIFY.price` in `app.js` is `null`; the form then copies a message and opens the Instagram chat.
+The bag is in Shopify as "Brocade Bag" (`brocade-bag`), in Black, Blue, Pink and Pearl. Checkout is off while `SHOPIFY.price` in `app.js` is `null`; the bags then open the Instagram chat.
 
 To turn checkout on: set the price in Shopify, make the product active on the Online Store, remove the store password, then put the same price in `SHOPIFY.price`.
+
+The newsletter box saves emails to Shopify. It stays off until `SHOPIFY.newsletter` in `app.js` is `true`; test a sign-up after removing the store password.
+
+Facebook, TikTok and the hotline are ready in the footer of each page, inside comment marks, waiting for the real links and number.
 
 `shopify-theme/` and `shopify-theme.zip` are still the old Paper Land theme.

@@ -1,55 +1,34 @@
 /* Dedi accessories */
-const $ = s => document.querySelector(s);
 const track = (name, params) => { try { gtag('event', name, params || {}); } catch (e) {} };
-const DM = 'https://ig.me/m/dedi.accessories';
 
-/* Shopify: set `price` to the same AUD price as the product in Shopify to turn on checkout.
-   While it is null, the form takes orders through Instagram instead. */
+/* Shopify. Set `price` to the same AUD price as in Shopify to turn on checkout: until then the
+   bags open an Instagram chat. Set `newsletter` to true once the store password is removed. */
 const SHOPIFY = {
   domain: '2yiqce-va.myshopify.com',
   price: null,
+  newsletter: false,
   variants: { black: '50927016214787', blue: '50927016247555', pink: '50922112811267', pearl: '50922112844035' }
 };
 const canBuy = SHOPIFY.price > 0;
-const qty = () => Math.min(20, Math.max(1, parseInt($('#oQty').value, 10) || 1));
-const checkoutUrl = () => `https://${SHOPIFY.domain}/cart/${SHOPIFY.variants[$('#oColour').value]}:${qty()}`;
 
-/* product cards choose the colour in the order form */
-document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => {
-  $('#oColour').value = c.dataset.colour; write();
-  track('select_item', { item_variant: c.dataset.colour });
-}));
-
-/* order: writes a message, copies it, opens the Instagram chat */
-const msg = $('#oMsg'), status = $('#oStatus');
-let edited = false;
-function write() {
-  if (canBuy) { $('#orderForm button').textContent = `Check out, $${(SHOPIFY.price * qty()).toFixed(2)} AUD`; return; }
-  if (edited) return;   // never overwrite the visitor's own words
-  const n = qty();
-  msg.value = `Hi Dedi! I’d like to order ${n} brocade bag${n > 1 ? 's' : ''} in ${$('#oColour').value}. Could you tell me the price, size and delivery to my area?`;
-}
-msg.addEventListener('input', () => { edited = msg.value.trim() !== ''; });
-$('#oColour').addEventListener('change', write);
-$('#oQty').addEventListener('input', write);
-$('#orderForm').addEventListener('submit', e => {
-  e.preventDefault();
+document.querySelectorAll('.card').forEach(c => {
+  const colour = c.dataset.colour;
   if (canBuy) {
-    track('begin_checkout', { currency: 'AUD', value: SHOPIFY.price * qty(), items: [{ item_id: 'brocade-bag', item_name: 'Brocade Bag', item_variant: $('#oColour').value, price: SHOPIFY.price, quantity: qty() }] });
-    location.href = checkoutUrl();
-    return;
+    c.href = `https://${SHOPIFY.domain}/cart/${SHOPIFY.variants[colour]}:1`;
+    c.querySelector('.buy').textContent = `Buy, $${SHOPIFY.price.toFixed(2)} AUD`;
   }
-  const link = `<a href="${DM}" target="_blank" rel="noopener">Open the chat</a>`;
-  const ok = () => { status.innerHTML = `Message copied. Paste it into the Instagram chat. ${link}`; };
-  const no = () => { msg.focus(); msg.select(); status.innerHTML = `We couldn’t copy it for you. Copy the selected message, then paste it in the chat. ${link}`; };
-  const copying = navigator.clipboard ? navigator.clipboard.writeText(msg.value) : Promise.reject();
-  copying.then(ok, no);
-  open(DM, '_blank', 'noopener');
-  track('generate_lead', { lead_source: 'instagram_order', colour: $('#oColour').value });
+  c.addEventListener('click', () => canBuy
+    ? track('begin_checkout', { currency: 'AUD', value: SHOPIFY.price, items: [{ item_id: 'brocade-bag', item_name: 'Brocade Bag', item_variant: colour, price: SHOPIFY.price, quantity: 1 }] })
+    : track('generate_lead', { lead_source: 'instagram_order', colour }));
 });
-if (canBuy) {
-  $('#order h2').textContent = 'Order yours';
-  $('#orderIntro').innerHTML = `$${SHOPIFY.price.toFixed(2)} AUD each. Choose your colour and pay through Shopify. Questions? Message <a href="https://www.instagram.com/dedi.accessories/">@dedi.accessories</a>.`;
-  msg.closest('label').remove();
+
+/* newsletter: sign-ups go to the customer list in Shopify */
+const news = document.querySelector('.news');
+if (news) {
+  news.action = `https://${SHOPIFY.domain}/contact#contact_form`;
+  news.addEventListener('submit', e => {
+    if (SHOPIFY.newsletter) { track('sign_up', { method: 'newsletter' }); return; }
+    e.preventDefault();
+    news.querySelector('[role=status]').textContent = 'Sign-up isn’t open yet, so your email was not saved. Follow us on Instagram for now.';
+  });
 }
-write();
