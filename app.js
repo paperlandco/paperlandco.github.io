@@ -22,6 +22,21 @@ document.querySelectorAll('.card').forEach(c => {
     : track('generate_lead', { lead_source: 'instagram_order', colour }));
 });
 
+/* Shop menu: opens on hover with a mouse, on tap or Enter otherwise */
+const drop = document.querySelector('.drop');
+if (drop) {
+  const btn = drop.querySelector('button');
+  const set = open => { drop.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  let mouse = false;
+  drop.addEventListener('pointerenter', e => { mouse = e.pointerType === 'mouse'; if (mouse) set(true); });
+  drop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { mouse = false; set(false); } });
+  btn.addEventListener('click', e => set(mouse && e.detail ? true : !drop.classList.contains('open')));
+  drop.querySelector('ul').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  drop.addEventListener('focusout', e => { if (e.relatedTarget && !drop.contains(e.relatedTarget)) set(false); });
+  document.addEventListener('click', e => { if (!drop.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drop.classList.contains('open')) { set(false); btn.focus(); } });
+}
+
 /* newsletter: sign-ups go to the customer list in Shopify */
 const news = document.querySelector('.news');
 if (news) {
