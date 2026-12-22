@@ -104,3 +104,22 @@ if (goods) {
   document.addEventListener('click', e => { const a = e.target.closest('a[href="/shop.html"]'); if (a) { e.preventDefault(); setTab(''); scrollTo(0, 0); } });
   fromLink();
 }
+
+/* bag pages: load the 3D bag after the page itself */
+const stage = document.querySelector('[data-model]');
+if (stage && document.createElement('canvas').getContext('webgl2')) {
+  const load3d = () => import('/3d/model-viewer.min.js').then(() => {
+    const v = document.createElement('model-viewer');
+    const set = {
+      src: stage.dataset.model, alt: `3D view: ${stage.querySelector('img').alt}`, 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '',
+      'touch-action': 'pan-y', 'interaction-prompt': 'none', 'camera-orbit': '0deg 83deg 118%', 'min-camera-orbit': 'auto 45deg auto', 'max-camera-orbit': 'auto 92deg 130%',
+      'environment-image': 'neutral', exposure: '0.78', 'shadow-intensity': '0.6', 'auto-rotate-delay': '1200', 'rotation-per-second': '24deg'
+    };
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) set['auto-rotate'] = '';
+    for (const k in set) v.setAttribute(k, set[k]);
+    v.addEventListener('load', () => { stage.classList.add('ready'); stage.querySelector('.turn').hidden = false; });
+    v.addEventListener('error', () => v.remove());
+    stage.append(v);
+  }).catch(() => {});
+  if (document.readyState === 'complete') load3d(); else addEventListener('load', load3d);
+}

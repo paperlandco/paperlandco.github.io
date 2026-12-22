@@ -7,6 +7,7 @@ One-page website for the brocade bag by [@dedi.accessories](https://www.instagra
 | `index.html` | The whole shop page |
 | `shop.html` | All Products page, with tabs, filter and sort |
 | `black-brocade-bag.html`, `blue-…`, `pink-…`, `pearl-…` | One page for each bag |
+| `3d/` | The 3D bags (`black.glb` and so on) and Google’s model-viewer 4.4.0, which shows them |
 | `app.js` | Product cards, newsletter, Shopify settings |
 | `style.css` | All styling |
 | `information.html` | About, contact, orders, shipping, returns and other policies |
