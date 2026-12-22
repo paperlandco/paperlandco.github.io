@@ -6,6 +6,7 @@ One-page website for the brocade bag by [@dedi.accessories](https://www.instagra
 |---|---|
 | `index.html` | The whole shop page |
 | `shop.html` | All Products page, with tabs, filter and sort |
+| `black-brocade-bag.html`, `blue-…`, `pink-…`, `pearl-…` | One page for each bag |
 | `app.js` | Product cards, newsletter, Shopify settings |
 | `style.css` | All styling |
 | `information.html` | About, contact, orders, shipping, returns and other policies |
@@ -17,7 +18,7 @@ The product pictures are 3D-style images made from photos of the real bags. To r
 
 ## Orders
 
-The bag is in Shopify as "Brocade Bag" (`brocade-bag`), in Black, Blue, Pink and Pearl. Checkout is off while `SHOPIFY.price` in `app.js` is `null`; the bags then open the Instagram chat.
+The bag is in Shopify as "Brocade Bag" (`brocade-bag`), in Black, Blue, Pink and Pearl. Checkout is off while `SHOPIFY.price` in `app.js` is `null`; the order buttons then copy a short message and open the Instagram chat.
 
 To turn checkout on: set the price in Shopify, make the product active on the Online Store, remove the store password, then put the same price in `SHOPIFY.price`.
 

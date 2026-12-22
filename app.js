@@ -11,16 +11,35 @@ const SHOPIFY = {
 };
 const canBuy = SHOPIFY.price > 0;
 
-document.querySelectorAll('.card').forEach(c => {
-  const colour = c.dataset.colour;
-  if (canBuy) {
-    c.href = `https://${SHOPIFY.domain}/cart/${SHOPIFY.variants[colour]}:1`;
-    c.querySelector('.buy').textContent = `Buy, $${SHOPIFY.price.toFixed(2)} AUD`;
-  }
-  c.addEventListener('click', () => canBuy
-    ? track('begin_checkout', { currency: 'AUD', value: SHOPIFY.price, items: [{ item_id: 'brocade-bag', item_name: 'Brocade Bag', item_variant: colour, price: SHOPIFY.price, quantity: 1 }] })
-    : track('generate_lead', { lead_source: 'instagram_order', colour }));
+const money = n => `$${n.toFixed(2)} AUD`;
+if (canBuy) document.querySelectorAll('[data-price]').forEach(e => {
+  e.textContent = e.dataset.price === 'pair' ? `Both for ${money(SHOPIFY.price * 2)}` : money(SHOPIFY.price);
 });
+
+/* bag pages: order one, or two together */
+const bag = document.querySelector('.bag');
+if (bag) {
+  const get = id => document.getElementById(id), mine = bag.dataset.colour, second = get('pairColour');
+  const label = c => c[0].toUpperCase() + c.slice(1);
+  const buy = (link, pick) => link.addEventListener('click', () => {
+    const colours = pick();
+    if (canBuy) {
+      link.href = `https://${SHOPIFY.domain}/cart/${colours.map(c => SHOPIFY.variants[c] + ':1').join(',')}`;
+      track('begin_checkout', { currency: 'AUD', value: SHOPIFY.price * colours.length, items: colours.map(c => ({ item_id: 'brocade-bag', item_name: 'Brocade Bag', item_variant: c, price: SHOPIFY.price, quantity: 1 })) });
+      return;
+    }
+    track('generate_lead', { lead_source: 'instagram_order', colour: colours.join(',') });
+    const text = `Hi! I’d like to order the ${colours.join(' and the ')} brocade bag${colours.length > 1 ? 's' : ''}. Could you tell me the price, size and delivery?`;
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { bag.querySelector('.copied').textContent = 'We copied a message with your choice. Paste it into the chat.'; }, () => {});
+  });
+  buy(get('orderOne'), () => [mine]);
+  buy(get('orderBoth'), () => [mine, second.value]);
+  if (canBuy) get('orderNote').textContent = 'Pay securely through Shopify.';
+  else ['orderOne', 'orderBoth'].forEach(id => { get(id).target = '_blank'; get(id).rel = 'noopener'; });
+  const showPair = () => { get('pairImg').src = `/img/${second.value}-white.jpg`; get('pairName').textContent = `Add the ${label(second.value)} Brocade Bag`; };
+  second.addEventListener('change', showPair);
+  showPair();   // the browser may restore an earlier choice after Back
+}
 
 /* Shop menu: opens on hover with a mouse, on tap or Enter otherwise */
 const drop = document.querySelector('.drop');
