@@ -1,6 +1,6 @@
 # Dedi accessories
 
-One-page website for the Gấm bag by [@dedi.accessories](https://www.instagram.com/dedi.accessories/).
+One-page website for the brocade bag by [@dedi.accessories](https://www.instagram.com/dedi.accessories/).
 
 | File | What it is |
 |---|---|
@@ -15,7 +15,7 @@ The product pictures are 3D-style images made from photos of the real bags. To r
 
 ## Orders
 
-The bag is in Shopify as "Gấm Bag" (`gam-flower-bag`), in Black, Blue, Pink and Pearl. Checkout is off while `SHOPIFY.price` in `app.js` is `null`; the form then copies a message and opens the Instagram chat.
+The bag is in Shopify as "Brocade Bag" (`brocade-bag`), in Black, Blue, Pink and Pearl. Checkout is off while `SHOPIFY.price` in `app.js` is `null`; the form then copies a message and opens the Instagram chat.
 
 To turn checkout on: set the price in Shopify, make the product active on the Online Store, remove the store password, then put the same price in `SHOPIFY.price`.
 

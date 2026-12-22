@@ -8,7 +8,7 @@ const DM = 'https://ig.me/m/dedi.accessories';
 const SHOPIFY = {
   domain: '2yiqce-va.myshopify.com',
   price: null,
-  variants: { pink: '50922112811267', champagne: '50922112844035' }
+  variants: { black: '50927016214787', blue: '50927016247555', pink: '50922112811267', pearl: '50922112844035' }
 };
 const canBuy = SHOPIFY.price > 0;
 const qty = () => Math.min(20, Math.max(1, parseInt($('#oQty').value, 10) || 1));
@@ -27,7 +27,7 @@ function write() {
   if (canBuy) { $('#orderForm button').textContent = `Check out, $${(SHOPIFY.price * qty()).toFixed(2)} AUD`; return; }
   if (edited) return;   // never overwrite the visitor's own words
   const n = qty();
-  msg.value = `Hi Dedi! I’d like to order ${n} Gấm bag${n > 1 ? 's' : ''} in ${$('#oColour').value}. Could you tell me the price, size and delivery to my area?`;
+  msg.value = `Hi Dedi! I’d like to order ${n} brocade bag${n > 1 ? 's' : ''} in ${$('#oColour').value}. Could you tell me the price, size and delivery to my area?`;
 }
 msg.addEventListener('input', () => { edited = msg.value.trim() !== ''; });
 $('#oColour').addEventListener('change', write);
@@ -35,7 +35,7 @@ $('#oQty').addEventListener('input', write);
 $('#orderForm').addEventListener('submit', e => {
   e.preventDefault();
   if (canBuy) {
-    track('begin_checkout', { currency: 'AUD', value: SHOPIFY.price * qty(), items: [{ item_id: 'gam-flower-bag', item_name: 'Gấm Bag', item_variant: $('#oColour').value, price: SHOPIFY.price, quantity: qty() }] });
+    track('begin_checkout', { currency: 'AUD', value: SHOPIFY.price * qty(), items: [{ item_id: 'brocade-bag', item_name: 'Brocade Bag', item_variant: $('#oColour').value, price: SHOPIFY.price, quantity: qty() }] });
     location.href = checkoutUrl();
     return;
   }
