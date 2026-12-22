@@ -14,6 +14,10 @@ One-page website for the brocade bag by [@dedi.accessories](https://www.instagra
 
 The product pictures are 3D-style images made from photos of the real bags. To replace one, save a new portrait image (4:5) in `img/` as `black.jpg`, `blue.jpg`, `pink.jpg` or `pearl.jpg`.
 
+## Colours
+
+Ivory `#F2EEE6` and Ink Black `#22221F` are the main colours. Dusty Rose `#C9A1AA`, Powder Blue `#A4B8CC` and Olive `#737654` sit behind the pink, blue and pearl bags. They are set at the top of `style.css`.
+
 ## Orders
 
 The bag is in Shopify as "Brocade Bag" (`brocade-bag`), in Black, Blue, Pink and Pearl. Checkout is off while `SHOPIFY.price` in `app.js` is `null`; the bags then open the Instagram chat.
