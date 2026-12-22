@@ -1,4 +1,4 @@
-/* Dedi accessories */
+/* Bloom Studio */
 const track = (name, params) => { try { gtag('event', name, params || {}); } catch (e) {} };
 
 /* Shopify. Set `price` to the same AUD price as in Shopify to turn on checkout: until then the

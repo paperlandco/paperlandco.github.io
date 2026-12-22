@@ -1,4 +1,4 @@
-# Dedi accessories
+# Bloom Studio
 
 One-page website for the brocade bag by [@dedi.accessories](https://www.instagram.com/dedi.accessories/).
 
