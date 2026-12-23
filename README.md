@@ -19,9 +19,9 @@ The product pictures are 3D-style images made from photos of the real bags. To r
 
 ## Orders
 
-The bag is in Shopify as "Brocade Bag" (`brocade-bag`), in Black, Blue, Pink and Pearl. Checkout is off while `SHOPIFY.price` in `app.js` is `null`; the order buttons then copy a short message and open the Instagram chat.
+The bag is in Shopify as "Brocade Bag" (`brocade-bag`), in Black, Blue, Pink and Pearl. The site shows $47 AUD, written in the pages and in `SHOPIFY.price` in `app.js`: change both together. Checkout is off while `SHOPIFY.checkout` is `false`; the order buttons then copy a short message and open the Instagram chat.
 
-To turn checkout on: set the price in Shopify, make the product active on the Online Store, remove the store password, then put the same price in `SHOPIFY.price`.
+To turn checkout on: set the price in Shopify, make the product active on the Online Store, remove the store password, then set `SHOPIFY.checkout` to `true`.
 
 The newsletter box saves emails to Shopify. It stays off until `SHOPIFY.newsletter` in `app.js` is `true`; test a sign-up after removing the store password.
 

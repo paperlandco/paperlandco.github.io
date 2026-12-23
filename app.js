@@ -1,18 +1,19 @@
 /* Bloom Studio */
 const track = (name, params) => { try { gtag('event', name, params || {}); } catch (e) {} };
 
-/* Shopify. Set `price` to the same AUD price as in Shopify to turn on checkout: until then the
-   bags open an Instagram chat. Set `newsletter` to true once the store password is removed. */
+/* Shopify. `price` is in AUD: keep it the same as in Shopify and in the pages. Set `checkout` to true
+   once the store password is removed and the bag is active: until then orders open an Instagram chat. Set `newsletter` to true once the store password is removed. */
 const SHOPIFY = {
   domain: '2yiqce-va.myshopify.com',
-  price: null,
+  price: 47,
+  checkout: false,
   newsletter: false,
   variants: { black: '50927016214787', blue: '50927016247555', pink: '50922112811267', pearl: '50922112844035' }
 };
-const canBuy = SHOPIFY.price > 0;
+const canBuy = SHOPIFY.checkout && SHOPIFY.price > 0;
 
-const money = n => `$${n.toFixed(2)} AUD`;
-if (canBuy) document.querySelectorAll('[data-price]').forEach(e => {
+const money = n => `$${Number.isInteger(n) ? n : n.toFixed(2)} AUD`;
+document.querySelectorAll('[data-price]').forEach(e => {
   e.textContent = e.dataset.price === 'pair' ? `Both for ${money(SHOPIFY.price * 2)}` : money(SHOPIFY.price);
 });
 
@@ -29,7 +30,7 @@ if (bag) {
       return;
     }
     track('generate_lead', { lead_source: 'instagram_order', colour: colours.join(',') });
-    const text = `Hi! I’d like to order the ${colours.join(' and the ')} brocade bag${colours.length > 1 ? 's' : ''}. Could you tell me the price, size and delivery?`;
+    const text = `Hi! I’d like to order the ${colours.join(' and the ')} brocade bag${colours.length > 1 ? 's' : ''}. Could you tell me the size and delivery cost?`;
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { bag.querySelector('.copied').textContent = 'We copied a message with your choice. Paste it into the chat.'; }, () => {});
   });
   buy(get('orderOne'), () => [mine]);
